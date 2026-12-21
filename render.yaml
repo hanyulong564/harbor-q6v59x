@@ -1,0 +1,29 @@
+# Render Blueprint. Secret env vars use sync:false (values are entered in
+# the Dashboard / API, never committed here).
+services:
+  - type: web
+    name: harbor-q6v59x
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeployTrigger: off
+    envVars:
+      - key: UUID
+        sync: false
+      - key: FEED_TOKEN
+        sync: false
+      - key: JP_WS_PATH
+        sync: false
+      - key: US_WS_PATH
+        sync: false
+      - key: HEALTH_INTERVAL
+        value: "600"
+      - key: REFRESH_SECONDS
+        value: "21600"
+      - key: FIRST_REFRESH_DELAY
+        value: "20"
+      - key: MAX_PER_COUNTRY
+        value: "3"
